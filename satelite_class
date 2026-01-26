@@ -6,5 +6,15 @@ class Satelite(SpaceEntity):
     def __init__(self, name, distance_from_earth):
         super().__init__(name, distance_from_earth)
 
-    def receive_signal(self, packet: Packet):
-        pass
+     def receive_signal(self, packet: Packet):
+        print(f'{self.name} received signal: {packet.data}')
+
+
+
+
+sn=SpaceNetwork()
+
+sat1=Satelite('one',100)
+sat2=Satelite('two',200)
+packet=Packet('im data',sat1,sat2)
+sn.send(packet)
