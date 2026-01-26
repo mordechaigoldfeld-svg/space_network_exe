@@ -1,0 +1,36 @@
+from space_network_lib import SpaceEntity,Packet,SpaceNetwork,DataCorruptedError, TemporalInterferenceError
+import time
+
+
+class Satelite(SpaceEntity):
+    def __init__(self, name, distance_from_earth):
+        super().__init__(name, distance_from_earth)
+
+    def receive_signal(self, packet: Packet):
+        print(f'{self.name} received signal: {packet.data}')
+
+
+
+
+
+
+sat1=Satelite('one',100)
+sat2=Satelite('two',200)
+packet=Packet('im data',sat1,sat2)
+sn=SpaceNetwork(2,0.7)
+# sn.send(packet)
+
+def attempt_transmission(sn,packet):
+    status=True
+    while status:
+        try:
+            sn.send(packet)
+            break
+        except TemporalInterferenceError:
+            print('waiting ,Interferenc...')
+            time.sleep(2)
+        except DataCorruptedError:
+            print('data retrying,corrupted...')
+
+
+print(attempt_transmission(sn, packet))
