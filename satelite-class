@@ -33,4 +33,4 @@ def attempt_transmission(sn,packet):
             print('data retrying,corrupted...')
 
 
-print(attempt_transmission(sn, packet))
+attempt_transmission(sn, packet)
