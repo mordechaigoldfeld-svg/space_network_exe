@@ -13,14 +13,6 @@ class BrokenConnectionError(CommsError):
     pass
 
 
-
-
-sat1=Satelite('one',100)
-sat2=Satelite('two',200)
-packet=Packet('im data',sat1,sat2)
-sn=SpaceNetwork(3,0.7)
-
-
 def attempt_transmission(sn,packet):
     status=True
     while status:
@@ -38,12 +30,6 @@ def attempt_transmission(sn,packet):
         except OutOfRangeError:
             print('target out of range')
             raise BrokenConnectionError
-
-
-try:
-    attempt_transmission(sn, packet)
-except BrokenConnectionError:
-    print('Transmission failed')
     
 
 
