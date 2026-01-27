@@ -32,5 +32,12 @@ def attempt_transmission(sn,packet):
             raise BrokenConnectionError
     
 
+class RelayPacket(Packet):
+    def __init__(self,packet_to_relay, sender, proxy):
+        super().__init__(packet_to_relay,sender,proxy)
+
+
+    def __repr__(self):
+        return f'RelayPacket(Relaying [{self.data}] to {self.receiver.name} from {self.sender.name})'
 
 
